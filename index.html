@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>时尚购物中心 - Fashion Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>🛍️ Fashion Store</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">首页</a></li>
+                    <li><a href="#products">商品</a></li>
+                    <li><a href="#about">关于</a></li>
+                </ul>
+            </nav>
+            <div class="user-section" id="userSection">
+                <button class="login-btn" onclick="showLoginModal()">登录</button>
+            </div>
+            <div class="cart-icon" onclick="toggleCart()">
+                <span class="cart-badge" id="cartCount">0</span>
+                🛒
+            </div>
+        </div>
+    </header>
+
+    <!-- 购物车侧边栏 -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>购物车</h2>
+            <button class="close-btn" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">购物车是空的</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>总计:</span>
+                <span id="cartTotal">¥0</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">结算</button>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+    <!-- 登录模态框 -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-content">
+            <span class="close-modal" onclick="closeLoginModal()">&times;</span>
+            <h2 id="loginTitle">用户登录</h2>
+            
+            <!-- 登录表单 -->
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label>用户名</label>
+                    <input type="text" id="loginUsername" placeholder="请输入用户名" required>
+                </div>
+                <div class="form-group">
+                    <label>密码</label>
+                    <input type="password" id="loginPassword" placeholder="请输入密码" required>
+                </div>
+                <button type="submit" class="submit-btn">登录</button>
+                <p class="switch-form">还没有账号？<a onclick="switchToRegister()">注册</a></p>
+            </form>
+
+            <!-- 注册表单 -->
+            <form id="registerForm" class="auth-form" style="display: none;">
+                <div class="form-group">
+                    <label>用户名</label>
+                    <input type="text" id="registerUsername" placeholder="请输入用户名" required>
+                </div>
+                <div class="form-group">
+                    <label>邮箱</label>
+                    <input type="email" id="registerEmail" placeholder="请输入邮箱" required>
+                </div>
+                <div class="form-group">
+                    <label>密码</label>
+                    <input type="password" id="registerPassword" placeholder="请输入密码" required>
+                </div>
+                <div class="form-group">
+                    <label>确认密码</label>
+                    <input type="password" id="confirmPassword" placeholder="再次输入密码" required>
+                </div>
+                <button type="submit" class="submit-btn">注册</button>
+                <p class="switch-form">已有账号？<a onclick="switchToLogin()">登录</a></p>
+            </form>
+        </div>
+    </div>
+
+    <main>
+        <!-- 搜索和筛选区域 -->
+        <section class="search-section">
+            <div class="container">
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="搜索商品..." onkeyup="searchProducts()">
+                    <button onclick="searchProducts()">🔍</button>
+                </div>
+                <div class="filters">
+                    <select id="categoryFilter" onchange="filterProducts()">
+                        <option value="all">所有分类</option>
+                        <option value="fashion">时尚服饰</option>
+                        <option value="electronics">电子产品</option>
+                        <option value="home">家居用品</option>
+                        <option value="sports">运动装备</option>
+                    </select>
+                    <select id="priceFilter" onchange="filterProducts()">
+                        <option value="all">所有价格</option>
+                        <option value="low">¥0 - ¥200</option>
+                        <option value="mid">¥200 - ¥500</option>
+                        <option value="high">¥500+</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- 商品展示区域 -->
+        <section class="products-section">
+            <div class="container">
+                <h2 class="section-title">热门商品</h2>
+                <div class="products-grid" id="productsGrid">
+                    <!-- 商品将通过 JavaScript 动态加载 -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Fashion Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
